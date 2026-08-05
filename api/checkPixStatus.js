@@ -26,20 +26,59 @@ module.exports = async function handler(req, res) {
       if (utmifyToken) {
         try {
           const now = new Date();
-          const formatDate = (date) => {
+          const formatDateUTC = (date) => {
             const pad = (num) => String(num).padStart(2, '0');
-            return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())} ${pad(date.getHours())}:${pad(date.getMinutes())}:${pad(date.getSeconds())}`;
+            return `${date.getUTCFullYear()}-${pad(date.getUTCMonth() + 1)}-${pad(date.getUTCDate())} ${pad(date.getUTCHours())}:${pad(date.getUTCMinutes())}:${pad(date.getUTCSeconds())}`;
           };
 
+          const blackcatSale = data.data || {};
+          const customerInfo = blackcatSale.customer || {};
+          const customerDoc = customerInfo.document || {};
+
           const utmifyPayload = {
-            orderId: transactionId,
+            orderId: String(transactionId),
             platform: "Blackcat",
             paymentMethod: "pix",
             status: "paid",
-            approvedDate: formatDate(now)
+            createdAt: blackcatSale.createdAt ? formatDateUTC(new Date(blackcatSale.createdAt)) : formatDateUTC(now),
+            approvedDate: formatDateUTC(now),
+            refundedAt: null,
+            customer: {
+              name: customerInfo.name || "Cliente",
+              email: customerInfo.email || "cliente@email.com",
+              phone: customerInfo.phone || null,
+              document: customerDoc.number || customerInfo.document || null
+            },
+            products: [
+              {
+                id: "frete",
+                name: "Taxa de Envio",
+                planId: null,
+                planName: null,
+                quantity: 1,
+                priceInCents: blackcatSale.amount || 3490
+              }
+            ],
+            commission: {
+              totalPriceInCents: blackcatSale.amount || 3490,
+              gatewayFeeInCents: 0,
+              userCommissionInCents: blackcatSale.amount || 3490
+            },
+            trackingParameters: {
+              src: null,
+              sck: null,
+              utm_source: null,
+              utm_campaign: null,
+              utm_medium: null,
+              utm_content: null,
+              utm_term: null
+            },
+            isTest: false
           };
 
-          await fetch('https://api.utmify.com.br/api-credentials/orders', {
+          console.log('Enviando para UTMify (paid):', JSON.stringify(utmifyPayload));
+
+          const utmifyResponse = await fetch('https://api.utmify.com.br/api-credentials/orders', {
             method: 'POST',
             headers: {
               'Content-Type': 'application/json',
@@ -47,6 +86,8 @@ module.exports = async function handler(req, res) {
             },
             body: JSON.stringify(utmifyPayload)
           });
+          const utmifyResText = await utmifyResponse.text();
+          console.log('Resposta da UTMify (paid):', utmifyResponse.status, utmifyResText);
         } catch (utmifyError) {
           console.error('Erro ao enviar confirmação de pagamento para UTMify:', utmifyError);
         }

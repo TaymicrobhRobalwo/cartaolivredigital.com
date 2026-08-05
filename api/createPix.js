@@ -75,35 +75,57 @@ module.exports = async function handler(req, res) {
       if (utmifyToken) {
         try {
           const now = new Date();
-          const formatDate = (date) => {
+          const formatDateUTC = (date) => {
             const pad = (num) => String(num).padStart(2, '0');
-            return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())} ${pad(date.getHours())}:${pad(date.getMinutes())}:${pad(date.getSeconds())}`;
+            return `${date.getUTCFullYear()}-${pad(date.getUTCMonth() + 1)}-${pad(date.getUTCDate())} ${pad(date.getUTCHours())}:${pad(date.getUTCMinutes())}:${pad(date.getUTCSeconds())}`;
+          };
+
+          const safeParams = {
+            src: (trackingParameters && trackingParameters.src) || null,
+            sck: (trackingParameters && trackingParameters.sck) || null,
+            utm_source: (trackingParameters && trackingParameters.utm_source) || null,
+            utm_campaign: (trackingParameters && trackingParameters.utm_campaign) || null,
+            utm_medium: (trackingParameters && trackingParameters.utm_medium) || null,
+            utm_content: (trackingParameters && trackingParameters.utm_content) || null,
+            utm_term: (trackingParameters && trackingParameters.utm_term) || null
           };
 
           const utmifyPayload = {
-            orderId: data.data.transactionId,
+            orderId: String(data.data.transactionId),
             platform: "Blackcat",
             paymentMethod: "pix",
             status: "waiting_payment",
-            createdAt: formatDate(now),
+            createdAt: formatDateUTC(now),
             approvedDate: null,
+            refundedAt: null,
             customer: {
               name: name,
               email: email,
-              phone: (phone || '').replace(/\D/g, '') || null
+              phone: (phone || '').replace(/\D/g, '') || null,
+              document: (cpf || '').replace(/\D/g, '') || null
             },
             products: [
               {
                 id: "frete",
                 name: parsedAmount === 3490 ? "Taxa de Envio SEDEX" : "Taxa de Envio PAC",
+                planId: null,
+                planName: null,
                 quantity: 1,
                 priceInCents: parsedAmount
               }
             ],
-            trackingParameters: trackingParameters || {}
+            commission: {
+              totalPriceInCents: parsedAmount,
+              gatewayFeeInCents: 0,
+              userCommissionInCents: parsedAmount
+            },
+            trackingParameters: safeParams,
+            isTest: false
           };
 
-          await fetch('https://api.utmify.com.br/api-credentials/orders', {
+          console.log('Enviando para UTMify (waiting_payment):', JSON.stringify(utmifyPayload));
+
+          const utmifyResponse = await fetch('https://api.utmify.com.br/api-credentials/orders', {
             method: 'POST',
             headers: {
               'Content-Type': 'application/json',
@@ -111,6 +133,8 @@ module.exports = async function handler(req, res) {
             },
             body: JSON.stringify(utmifyPayload)
           });
+          const utmifyResText = await utmifyResponse.text();
+          console.log('Resposta da UTMify (waiting_payment):', utmifyResponse.status, utmifyResText);
         } catch (utmifyError) {
           console.error('Erro ao enviar venda pendente para UTMify:', utmifyError);
         }
