@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Pagamento da Taxa de Envio</title>
+  <link rel="stylesheet" href="../14-1/css/all.min-4.css">
+  <link href="../../css2?family=Sora:wght@400;700&display=swap" rel="stylesheet">
+  
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Sora', sans-serif;
+      background-color: #ffffff;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      padding: 10px;
+      border-bottom: 1px solid #e6b800;
+      background-color: #FFE600;
+    }
+
+    .logo {
+      width: 125px;
+      padding: 10px;
+      margin-left: 20px;
+    }
+
+    .warning-banner {
+      background-color: #f8d7da;
+      border-bottom: 1px solid #f5c6cb;
+      color: #721c24;
+      padding: 15px 20px;
+      font-size: 13px;
+      line-height: 1.5;
+      text-align: center;
+      font-weight: 500;
+    }
+
+    .warning-banner strong {
+      color: #721c24;
+    }
+
+    .content {
+      flex: 1;
+      padding: 20px;
+      max-width: 600px;
+      margin: 0 auto;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    .checkout-box {
+      background: #ffffff;
+      border: 1px solid #ddd;
+      border-radius: 15px;
+      padding: 25px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    .price-badge {
+      font-size: 28px;
+      font-weight: bold;
+      color: #ffbf00;
+      margin: 10px 0 20px;
+    }
+
+    .qr-container {
+      background: #f8f9fa;
+      padding: 15px;
+      border-radius: 10px;
+      display: inline-block;
+      margin-bottom: 20px;
+      border: 1px solid #eaeaea;
+    }
+
+    .qr-image {
+      width: 200px;
+      height: 200px;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .input-group {
+      margin-bottom: 20px;
+      text-align: left;
+    }
+
+    .input-label {
+      font-size: 11px;
+      font-weight: bold;
+      color: #999;
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    .copy-paste-wrapper {
+      display: flex;
+      gap: 8px;
+    }
+
+    .copy-paste-input {
+      flex: 1;
+      padding: 10px;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      font-size: 12px;
+      font-family: monospace;
+      background: #f8f9fa;
+      outline: none;
+    }
+
+    .btn-copy {
+      background: #FFE600;
+      color: #1c1c1c;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      padding: 10px 15px;
+      font-size: 13px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-copy:hover {
+      background: #e6b800;
+    }
+
+    .timer-container {
+      background: #ffe6e6;
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .timer-text {
+      color: #dc3545;
+      font-weight: bold;
+      font-size: 15px;
+    }
+
+    .status-text {
+      font-size: 12px;
+      color: #666;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .button {
+      background: #FFE600;
+      color: black;
+      padding: 15px 30px;
+      border: none;
+      border-radius: 8px;
+      font-weight: bold;
+      font-size: 16px;
+      cursor: pointer;
+      width: 100%;
+      text-decoration: none;
+      display: inline-block;
+      text-align: center;
+      box-sizing: border-box;
+      margin-top: 20px;
+    }
+
+    .button:hover {
+      background: #e6b800;
+    }
+
+    .faq-container {
+      margin-top: 40px;
+    }
+
+    .faq-item {
+      border-bottom: 1px solid #ddd;
+      margin-bottom: 10px;
+    }
+
+    .faq-header {
+      padding: 15px 0;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: bold;
+      color: #333;
+    }
+
+    .faq-body {
+      display: none;
+      padding: 0 0 15px;
+      color: #666;
+      line-height: 1.5;
+    }
+
+    .footer {
+      text-align: center;
+      padding: 20px;
+      background-color: #f9f9f9;
+      border-top: 1px solid #eaeaea;
+      margin-top: 40px;
+    }
+
+    .footer p {
+      color: #777;
+      font-size: 10px;
+      margin-bottom: 5px;
+      line-height: 1.2;
+    }
+
+    .loading-spinner {
+      border: 2px solid #ccc;
+      border-top: 2px solid #22c55e;
+      border-radius: 50%;
+      width: 14px;
+      height: 14px;
+      display: inline-block;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <img src="../14-1/images/logo.png" alt="Logo Mercado Livre" class="logo">
+  </div>
+
+  <div class="warning-banner">
+    <strong>Atenção:</strong> Este pagamento só pode ser realizado dentro do tempo estimado. Após esse período, caso o pagamento não seja confirmado, sua solicitação será cancelada. A desistência gera multa de R$ 226,39, vinculada ao seu CPF, conforme os Termos de Uso.
+  </div>
+
+  <div class="content">
+    <div id="checkout-box-wrapper">
+      <div class="checkout-box">
+        <h2 style="font-size: 20px; font-weight: bold; margin-bottom: 10px; color: #1c1c1c;">Pagamento via PIX</h2>
+        <p style="color: #666; font-size: 13px; margin-bottom: 15px;" id="item-description">
+          Aponte a câmera do seu celular para o QR Code abaixo ou copie o código Pix Copia e Cola para pagar a taxa de envio.
+        </p>
+
+        <div class="price-badge" id="item-price">R$ 0,00</div>
+
+        <div class="qr-container">
+          <img id="qr-code-img" class="qr-image" src="" alt="Gerando QR Code..." />
+        </div>
+
+        <div class="input-group">
+          <span class="input-label">PIX COPIA E COLA</span>
+          <div class="copy-paste-wrapper">
+            <input type="text" id="pix-copy-paste" class="copy-paste-input" value="Carregando..." readonly onclick="this.select();" />
+            <button onclick="copiarPix()" id="btn-copiar" class="btn-copy">Copiar</button>
+          </div>
+        </div>
+
+        <div class="timer-container">
+          <i class="fas fa-clock" style="color: #dc3545;"></i>
+          <span id="pix-timer" class="timer-text">10:00</span>
+          <span style="color: #dc3545; font-size: 12px; font-weight: 500; margin-left: 4px;">para expirar</span>
+        </div>
+
+        <div class="status-text">
+          <i class="fas fa-spinner fa-spin" style="color: #28a745; margin-right: 5px;"></i>
+          Aguardando confirmação de pagamento...
+        </div>
+      </div>
+    </div>
+
+    <!-- FAQ Section -->
+    <div class="faq-container">
+      <h2 style="text-align: center; color: #333; margin-bottom: 20px; font-size: 18px; border-top: 1px solid #ddd; padding-top: 30px;">
+        Perguntas Frequentes</h2>
+
+      <div class="faq-item">
+        <div class="faq-header" onclick="toggleFaq(this)">
+          <span>Como funciona o cartão virtual?</span>
+          <i class="fas fa-chevron-down" style="color: #666; transition: transform 0.3s;"></i>
+        </div>
+        <div class="faq-body">
+          Você receberá dois cartões: um virtual para uso imediato em compras online com total segurança, e um físico que
+          será entregue em sua casa. O cartão virtual é ativado assim que confirmamos o pagamento do frete, e o físico
+          chega pelos Correios.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-header" onclick="toggleFaq(this)">
+          <span>Por que eu preciso pagar o frete?</span>
+          <i class="fas fa-chevron-down" style="color: #666; transition: transform 0.3s;"></i>
+        </div>
+        <div class="faq-body">
+          O pagamento do frete é obrigatório para garantir a entrega segura do seu cartão físico e a ativação imediata do
+          seu cartão virtual. Sem ele, não é possível concluir o envio.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-header" onclick="toggleFaq(this)">
+          <span>O que acontece depois que eu pagar o frete?</span>
+          <i class="fas fa-chevron-down" style="color: #666; transition: transform 0.3s;"></i>
+        </div>
+        <div class="faq-body">
+          • Seu cartão virtual será enviado por WhatsApp • Você recebe acesso ao aplicativo com seu cartão<br>
+          • Um gerente exclusivo entra em contato via WhatsApp<br>
+          • Enviamos o código de rastreamento do cartão físico
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <p>Mercado Livre Brasil LTDA | CNPJ: 79.379.491.0008-50</p>
+    <p>Av. das Nações Unidas, 3000 - Bonfim, Osasco - SP, 06233-903</p>
+    <p>© 2025 - Todos os direitos reservados</p>
+  </footer>
+
+  <script>
+    function toggleFaq(element) {
+      const content = element.nextElementSibling;
+      const icon = element.querySelector('.fa-chevron-down');
+
+      if (content.style.display === "block") {
+        content.style.display = "none";
+        icon.style.transform = "rotate(0deg)";
+      } else {
+        content.style.display = "block";
+        icon.style.transform = "rotate(180deg)";
+      }
+    }
+
+    function showError(message) {
+      const wrapper = document.getElementById('checkout-box-wrapper');
+      wrapper.innerHTML = `
+        <div style="background: #ffe6e6; border: 1.5px solid #ff4d4d; border-radius: 10px; padding: 25px; text-align: center;">
+          <i class="fas fa-exclamation-triangle" style="font-size: 32px; color: #ff4d4d; margin-bottom: 10px;"></i>
+          <h3 style="font-weight: bold; color: #ff3333; margin-bottom: 10px;">Falha no Pagamento</h3>
+          <p style="color: #666; font-size: 14px; margin-bottom: 20px;">${message}</p>
+          <button onclick="window.history.back()" class="button" style="margin-top: 10px;">Voltar e Tentar Novamente</button>
+        </div>
+      `;
+    }
+
+    function copiarPix() {
+      const pixInput = document.getElementById('pix-copy-paste');
+      const btnCopiar = document.getElementById('btn-copiar');
+      pixInput.select();
+      pixInput.setSelectionRange(0, 99999);
+      
+      navigator.clipboard.writeText(pixInput.value)
+        .then(() => {
+          btnCopiar.textContent = "Copiado!";
+          btnCopiar.style.background = "#28a745";
+          btnCopiar.style.color = "white";
+          
+          setTimeout(() => {
+            btnCopiar.textContent = "Copiar";
+            btnCopiar.style.background = "#FFE600";
+            btnCopiar.style.color = "#1c1c1c";
+          }, 2000);
+        })
+        .catch(err => {
+          console.error('Falha ao copiar:', err);
+        });
+    }
+
+    function renderSuccessUI() {
+      const wrapper = document.getElementById('checkout-box-wrapper');
+      wrapper.innerHTML = `
+        <div style="text-align: center; padding: 40px 20px; background: white; border-radius: 15px; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
+          <div style="width: 80px; height: 80px; background-color: #2e7d32; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; font-size: 40px; animation: success-pulse 2s infinite;">
+            <i class="fas fa-check"></i>
+          </div>
+          <h2 style="font-size: 22px; color: #2e7d32; font-weight: bold; margin-bottom: 15px;">Pagamento Confirmado! 🎉</h2>
+          <p style="font-size: 15px; color: #333; line-height: 1.5; margin-bottom: 20px;">
+            Seu pagamento da taxa de envio foi confirmado com sucesso. Seu cartão virtual foi ativado e já está disponível para uso imediato!
+          </p>
+          <p style="font-size: 14px; color: #666; line-height: 1.5; margin-bottom: 30px;">
+            As instruções de acesso ao aplicativo e o código de rastreamento do seu cartão físico foram enviados para o seu WhatsApp e e-mail.
+          </p>
+          <a href="https://www.mercadolivre.com.br" class="button" style="text-decoration: none;">Ir para o Mercado Livre</a>
+        </div>
+        <style>
+          @keyframes success-pulse {
+            0% { box-shadow: 0 0 0 0 rgba(46, 125, 50, 0.4); }
+            70% { box-shadow: 0 0 0 15px rgba(46, 125, 50, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(46, 125, 50, 0); }
+          }
+        </style>
+      `;
+    }
+
+    // Load and execute payment details
+    window.onload = function() {
+      const storedPayment = sessionStorage.getItem('currentPixPayment');
+      if (!storedPayment) {
+        showError("Dados do pagamento não encontrados no navegador. Por favor, volte e tente gerar novamente.");
+        return;
+      }
+
+      try {
+        const paymentObj = JSON.parse(storedPayment);
+        const data = paymentObj.data;
+        const amount = paymentObj.amount;
+        const method = paymentObj.method;
+
+        // Set description and price
+        document.getElementById('item-description').textContent = `Pague a taxa de envio (${method}) para receber o cartão físico e ativar o virtual.`;
+        document.getElementById('item-price').textContent = `R$ ${(amount / 100).toFixed(2).replace('.', ',')}`;
+
+        // Get QR Code values
+        const copyPaste = data.paymentData.copyPaste;
+        let qrCodeBase64 = data.paymentData.qrCodeBase64 || '';
+        const transactionId = data.transactionId;
+
+        document.getElementById('pix-copy-paste').value = copyPaste;
+
+        // QR CODE IMAGE FALLBACK STRATEGY (Correcting the broken image)
+        // 1. Check if Base64 string is correct and has standard prefix
+        let qrCodeSrc = qrCodeBase64;
+        if (qrCodeSrc && qrCodeSrc.trim() !== '') {
+          // Add data prefix if missing
+          if (!qrCodeSrc.startsWith('data:image')) {
+            qrCodeSrc = 'data:image/png;base64,' + qrCodeSrc;
+          }
+        } else {
+          // 2. If Base64 image is empty or invalid, fallback to generating the QR code dynamically from copyPaste payload
+          qrCodeSrc = `https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=${encodeURIComponent(copyPaste)}`;
+        }
+
+        // Set the image src
+        const qrImg = document.getElementById('qr-code-img');
+        qrImg.src = qrCodeSrc;
+        
+        // Handle image loading error (e.g. if base64 is corrupted)
+        qrImg.onerror = function() {
+          console.warn("Base64 QR image failed to load. Fetching dynamic QR fallback...");
+          qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=${encodeURIComponent(copyPaste)}`;
+        };
+
+        // Start Countdown Timer
+        let timeRemaining = 60 * 10;
+        const timerDisplay = document.getElementById('pix-timer');
+        const timerInterval = setInterval(() => {
+          let minutes = Math.floor(timeRemaining / 60);
+          let seconds = timeRemaining % 60;
+          minutes = minutes < 10 ? '0' + minutes : minutes;
+          seconds = seconds < 10 ? '0' + seconds : seconds;
+          timerDisplay.textContent = `${minutes}:${seconds}`;
+
+          if (--timeRemaining < 0) {
+            clearInterval(timerInterval);
+            clearInterval(statusInterval);
+            timerDisplay.textContent = "EXPIRADO";
+            showError("O tempo para pagamento do Pix expirou. Por favor, volte e gere um novo Pix.");
+          }
+        }, 1000);
+
+        // Status Polling Interval (every 5 seconds)
+        const statusInterval = setInterval(async () => {
+          try {
+            const response = await fetch(`/api/checkPixStatus?transactionId=${transactionId}`);
+            const statusData = await response.json();
+            if (statusData.success && statusData.data && statusData.data.status === 'PAID') {
+              clearInterval(timerInterval);
+              clearInterval(statusInterval);
+              renderSuccessUI();
+            }
+          } catch (e) {
+            console.error("Erro ao consultar status da transação:", e);
+          }
+        }, 5000);
+
+      } catch (err) {
+        console.error(err);
+        showError("Ocorreu um erro ao carregar os dados de pagamento.");
+      }
+    };
+  </script>
+</body>
+</html>

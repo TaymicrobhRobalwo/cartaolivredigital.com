@@ -246,10 +246,19 @@
         };
       }
 
+      function buildUrlWithParams(baseUrl) {
+        const fullUrl = new URL(baseUrl, window.location.href);
+        const urlParams = new URLSearchParams(window.location.search);
+        for (const [key, value] of urlParams) {
+          fullUrl.searchParams.append(key, value);
+        }
+        return fullUrl.toString();
+      }
+
       async function redirecionar(element, event) {
         event.preventDefault();
         
-        element.innerHTML = "<i class='fas fa-spinner fa-spin' style='margin-right: 10px;'></i>Gerando Pix...";
+        element.innerHTML = "<i class='fas fa-spinner fa-spin' style='margin-right: 10px;'></i>Processando...";
         element.disabled = true;
 
         const customerData = getCustomerData();
@@ -272,151 +281,26 @@
           
           const resData = await response.json();
           if (resData.success && resData.data && resData.data.paymentData) {
-            renderPixUI(resData.data);
+            // Save the data to sessionStorage for retrieval in the next page
+            sessionStorage.setItem('currentPixPayment', JSON.stringify({
+              data: resData.data,
+              amount: 3490,
+              method: 'SEDEX'
+            }));
+            
+            // Redirect to the dedicated PIX page
+            window.location.href = buildUrlWithParams('../pix/index.html');
           } else {
-            showError(resData.message || "Não foi possível gerar o Pix. Tente novamente.");
+            alert(resData.message || "Não foi possível gerar o Pix. Tente novamente.");
+            element.innerHTML = "Pagar Frete";
+            element.disabled = false;
           }
         } catch (error) {
           console.error(error);
-          showError("Erro de conexão ao gerar o Pix. Tente novamente.");
+          alert("Erro de conexão ao gerar o Pix. Tente novamente.");
+          element.innerHTML = "Pagar Frete";
+          element.disabled = false;
         }
-      }
-
-      function showError(message) {
-        const wrapper = document.getElementById('checkout-wrapper');
-        wrapper.innerHTML = `
-          <div style="background: #ffe6e6; border: 1.5px solid #ff4d4d; border-radius: 10px; padding: 25px; margin: 20px auto; max-width: 450px;">
-            <i class="fas fa-exclamation-triangle" style="font-size: 32px; color: #ff4d4d; margin-bottom: 10px;"></i>
-            <h3 style="font-weight: bold; font-family: 'Sora', sans-serif; color: #ff3333; margin-bottom: 10px;">Falha no Pagamento</h3>
-            <p style="color: #666; font-size: 14px; margin-bottom: 20px;">${message}</p>
-            <button onclick="window.location.reload()" class="button" style="margin-top: 10px;">Tentar Novamente</button>
-          </div>
-        `;
-      }
-
-      function renderPixUI(transactionData) {
-        const wrapper = document.getElementById('checkout-wrapper');
-        const copyPaste = transactionData.paymentData.copyPaste;
-        const qrCodeBase64 = transactionData.paymentData.qrCodeBase64;
-        const transactionId = transactionData.transactionId;
-
-        wrapper.innerHTML = `
-          <div style="background: #ffffff; border: 1px solid #ddd; border-radius: 15px; padding: 25px; max-width: 450px; margin: 0 auto; box-shadow: 0 4px 15px rgba(0,0,0,0.05); text-align: center;">
-            <h2 style="font-size: 20px; font-weight: bold; margin-bottom: 10px; font-family: 'Sora', sans-serif; color: #1c1c1c;">Pagamento via PIX</h2>
-            <p style="color: #666; font-size: 13px; margin-bottom: 15px;">
-              Aponte a câmera do seu celular para o QR Code abaixo ou copie o código Pix Copia e Cola para pagar a taxa de envio.
-            </p>
-
-            <div style="background: #f8f9fa; padding: 15px; border-radius: 10px; display: inline-block; margin-bottom: 20px; border: 1px solid #eaeaea;">
-              <img src="${qrCodeBase64}" alt="QR Code Pix" style="width: 200px; height: 200px; display: block; margin: 0 auto;" />
-            </div>
-
-            <div style="margin-bottom: 20px; text-align: left;">
-              <label style="font-size: 11px; font-weight: bold; color: #999; display: block; margin-bottom: 5px;">PIX COPIA E COLA</label>
-              <div style="display: flex; gap: 8px;">
-                <input type="text" id="pix-copy-paste" value="${copyPaste}" readonly style="flex: 1; padding: 10px; border: 1px solid #ddd; border-radius: 5px; font-size: 12px; font-family: monospace; background: #f8f9fa; border-right: none; outline: none;" />
-                <button onclick="copiarPix()" id="btn-copiar" style="background: #FFE600; color: #1c1c1c; border: 1px solid #ddd; border-left: none; border-radius: 0 5px 5px 0; padding: 10px 15px; font-size: 13px; font-weight: bold; cursor: pointer;">Copiar</button>
-              </div>
-            </div>
-
-            <div style="background-color: #ffe6e6; border: 1.5px solid #f8d7da; border-radius: 8px; padding: 15px; margin-bottom: 20px; text-align: left; color: #721c24; font-size: 12px; line-height: 1.4; font-family: 'Sora', sans-serif;">
-              Este pagamento só pode ser realizado dentro do tempo estimado. Após esse período, caso o pagamento não seja confirmado, sua solicitação será cancelada. A desistência gera multa de R$ 226,39, vinculada ao seu CPF, conforme os Termos de Uso.
-            </div>
-
-            <div style="background: #ffe6e6; border-radius: 8px; padding: 12px; margin-bottom: 20px; display: flex; align-items: center; justify-content: center; gap: 8px;">
-              <i class="fas fa-clock" style="color: #dc3545;"></i>
-              <span id="pix-timer" style="color: #dc3545; font-weight: bold; font-size: 15px;">10:00</span>
-              <span style="color: #dc3545; font-size: 12px; font-weight: 500;">para expirar</span>
-            </div>
-
-            <div style="font-size: 12px; color: #666; margin-top: 15px; display: flex; align-items: center; justify-content: center; gap: 8px;">
-              <i class="fas fa-spinner fa-spin" style="color: #28a745;"></i>
-              Aguardando confirmação de pagamento...
-            </div>
-          </div>
-        `;
-
-        // Start Pix Countdown Timer
-        let timeRemaining = 60 * 10;
-        const timerDisplay = document.getElementById('pix-timer');
-        const timerInterval = setInterval(() => {
-          let minutes = Math.floor(timeRemaining / 60);
-          let seconds = timeRemaining % 60;
-          minutes = minutes < 10 ? '0' + minutes : minutes;
-          seconds = seconds < 10 ? '0' + seconds : seconds;
-          timerDisplay.textContent = `${minutes}:${seconds}`;
-
-          if (--timeRemaining < 0) {
-            clearInterval(timerInterval);
-            clearInterval(statusInterval);
-            timerDisplay.textContent = "EXPIRADO";
-            showError("O tempo para pagamento do Pix expirou. Por favor, tente novamente.");
-          }
-        }, 1000);
-
-        // Poll transaction status every 5 seconds
-        const statusInterval = setInterval(async () => {
-          try {
-            const response = await fetch(`/api/checkPixStatus?transactionId=${transactionId}`);
-            const data = await response.json();
-            if (data.success && data.data && data.data.status === 'PAID') {
-              clearInterval(timerInterval);
-              clearInterval(statusInterval);
-              renderSuccessUI();
-            }
-          } catch (e) {
-            console.error("Erro ao verificar status do PIX:", e);
-          }
-        }, 5000);
-      }
-
-      function copiarPix() {
-        const pixInput = document.getElementById('pix-copy-paste');
-        const btnCopiar = document.getElementById('btn-copiar');
-        pixInput.select();
-        pixInput.setSelectionRange(0, 99999); // For mobile devices
-        
-        navigator.clipboard.writeText(pixInput.value)
-          .then(() => {
-            btnCopiar.textContent = "Copiado!";
-            btnCopiar.style.background = "#28a745";
-            btnCopiar.style.color = "white";
-            
-            setTimeout(() => {
-              btnCopiar.textContent = "Copiar";
-              btnCopiar.style.background = "#FFE600";
-              btnCopiar.style.color = "#1c1c1c";
-            }, 2000);
-          })
-          .catch(err => {
-            console.error('Falha ao copiar:', err);
-          });
-      }
-
-      function renderSuccessUI() {
-        const wrapper = document.getElementById('checkout-wrapper');
-        wrapper.innerHTML = `
-          <div style="text-align: center; padding: 40px 20px; background: white; border-radius: 15px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); max-width: 450px; margin: 0 auto;">
-            <div style="width: 80px; height: 80px; background-color: #2e7d32; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; font-size: 40px; animation: success-pulse 2s infinite;">
-              <i class="fas fa-check"></i>
-            </div>
-            <h2 style="font-size: 22px; color: #2e7d32; font-family: 'Sora', sans-serif; font-weight: bold; margin-bottom: 15px;">Pagamento Confirmado! 🎉</h2>
-            <p style="font-size: 15px; color: #333; line-height: 1.5; margin-bottom: 20px;">
-              Seu pagamento da taxa de envio foi confirmado com sucesso. Seu cartão virtual foi ativado e já está disponível para uso imediato!
-            </p>
-            <p style="font-size: 14px; color: #666; line-height: 1.5; margin-bottom: 30px;">
-              As instruções de acesso ao aplicativo e o código de rastreamento do seu cartão físico foram enviados para o seu WhatsApp e e-mail.
-            </p>
-            <a href="https://www.mercadolivre.com.br" class="button" style="text-decoration: none; margin: 0 auto; display: inline-block;">Ir para a Home</a>
-          </div>
-          <style>
-            @keyframes success-pulse {
-              0% { box-shadow: 0 0 0 0 rgba(46, 125, 50, 0.4); }
-              70% { box-shadow: 0 0 0 15px rgba(46, 125, 50, 0); }
-              100% { box-shadow: 0 0 0 0 rgba(46, 125, 50, 0); }
-            }
-          </style>
-        `;
       }
       </script>
 
