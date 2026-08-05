@@ -37,6 +37,20 @@ document.addEventListener('DOMContentLoaded', () => {
 
 // Expose navigateToPage globally for programmatic redirects
 window.navigateToPage = function(url) {
+  // Automatically append query parameters if present
+  try {
+    const currentParams = new URLSearchParams(window.location.search);
+    if (currentParams.toString()) {
+      const targetUrl = new URL(url, window.location.href);
+      for (const [key, value] of currentParams) {
+        targetUrl.searchParams.set(key, value);
+      }
+      url = targetUrl.toString();
+    }
+  } catch (e) {
+    console.error("Error appending query params:", e);
+  }
+
   document.body.classList.remove('page-loaded');
   document.body.classList.add('page-exiting');
   setTimeout(() => {

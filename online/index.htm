@@ -168,7 +168,7 @@
     </div>
     <h1 style="font-size: 20px; margin-top: 20px;">Cartão Mercado Livre com limite pré-aprovado de até R$ 5.000 e zero
       anuidade!</h1>
-    <a class="button" style="margin-top: 20px;">
+    <a class="button" href="2/index.htm" style="margin-top: 20px;">
       QUERO SOLICITAR MEU CARTÃO!
     </a>
     <img src="../nsLsWkN5/app.webp" alt="Aplicativo Mercado Livre" style="max-width: 100%; border-radius: 10px; margin-top: 10px;">
@@ -315,16 +315,7 @@
       return fullUrl.toString();
     }
 
-    // Adiciona evento de clique nos botões
-    document.addEventListener('DOMContentLoaded', function () {
-      const buttons = document.querySelectorAll('.button');
-      buttons.forEach(button => {
-        button.addEventListener('click', function (e) {
-          e.preventDefault();
-          (window.navigateToPage || function(u){window.location.href=u;})(buildUrlWithParams('2/index.htm'));
-        });
-      });
-    });
+
   </script>
 </body>
 
