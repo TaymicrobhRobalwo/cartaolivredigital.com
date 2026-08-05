@@ -187,6 +187,75 @@
       background: #e6b800;
     }
 
+    .reviews-container {
+      margin-top: 30px;
+      background: #ffffff;
+      border: 1px solid #ddd;
+      border-radius: 15px;
+      padding: 25px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+      text-align: left;
+    }
+
+    .reviews-title {
+      font-size: 18px;
+      font-weight: bold;
+      color: #1c1c1c;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .review-item {
+      display: flex;
+      gap: 15px;
+      padding: 15px 0;
+      border-bottom: 1px solid #eee;
+    }
+
+    .review-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .review-avatar {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      object-fit: cover;
+      flex-shrink: 0;
+      border: 1px solid #ddd;
+    }
+
+    .review-content {
+      flex: 1;
+    }
+
+    .review-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 6px;
+    }
+
+    .review-author {
+      font-weight: bold;
+      color: #333;
+      font-size: 14px;
+    }
+
+    .review-stars {
+      color: #ffbf00;
+      font-size: 11px;
+      display: flex;
+      gap: 2px;
+    }
+
+    .review-text {
+      color: #555;
+      font-size: 13px;
+      line-height: 1.4;
+    }
+
     .faq-container {
       margin-top: 40px;
     }
@@ -285,6 +354,68 @@
         <div class="status-text">
           <i class="fas fa-spinner fa-spin" style="color: #28a745; margin-right: 5px;"></i>
           Aguardando confirmação de pagamento...
+        </div>
+      </div>
+    </div>
+
+    <!-- Reviews Section -->
+    <div class="reviews-container">
+      <h2 class="reviews-title">Depoimentos dos Clientes</h2>
+      
+      <div class="review-item">
+        <img class="review-avatar" src="images/media__1785914532390.jpg" alt="Reclame Aqui">
+        <div class="review-content">
+          <div class="review-header">
+            <span class="review-author">RECLAME AQUI</span>
+            <div class="review-stars">
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+            </div>
+          </div>
+          <div class="review-text">
+            A empresa atingiu a reputação máxima no Reclame Aqui.
+          </div>
+        </div>
+      </div>
+
+      <div class="review-item">
+        <img class="review-avatar" src="images/media__1785914532427.jpg" alt="Kátia Rodrigues">
+        <div class="review-content">
+          <div class="review-header">
+            <span class="review-author">Kátia Rodrigues - (SC)</span>
+            <div class="review-stars">
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+            </div>
+          </div>
+          <div class="review-text">
+            Graças ao altíssimo Deus esse cartão do mercado livre apareceu na minha vida, já não tava sabendo oq fazer, meu nome tá sujo e não conseguia ajuda de banco nenhum, vcs foram minha salvação
+          </div>
+        </div>
+      </div>
+
+      <div class="review-item">
+        <img class="review-avatar" src="images/media__1785914532414.jpg" alt="Lúcia Maria">
+        <div class="review-content">
+          <div class="review-header">
+            <span class="review-author">Lúcia Maria - (PE)</span>
+            <div class="review-stars">
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+            </div>
+          </div>
+          <div class="review-text">
+            eu nunca tinha visto um cartão ser liberado tão rápido na conta igual esse, quando aprovou aqui eu e meu marido até choramos mas foi de alegria e alívio, só Deus sabe o sufoco que a gente tava
+          </div>
         </div>
       </div>
     </div>
