@@ -188,7 +188,7 @@
         </div>
       </div>
     </div>
-    <a class="button">
+    <a class="button" href="2/index.htm">
       QUERO SOLICITAR MEU CARTÃO!
     </a>
   </div>
@@ -228,7 +228,7 @@
         </div>
       </div>
 
-      <a class="button" style="background-color: #3483fa; color: #fff; animation: pulseazul 2s infinite;">
+      <a class="button" href="2/index.htm" style="background-color: #3483fa; color: #fff; animation: pulseazul 2s infinite;">
         QUERO SOLICITAR MEU CARTÃO!
       </a>
 
@@ -272,7 +272,7 @@
           <p style="color: #666; font-size: 14px; margin: 0;">Descontos especiais em lojas parceiras</p>
         </div>
       </div>
-      <a class="button" style="background-color: #3483fa; color: #fff; margin-top: 30px; margin-bottom: 40px;">
+      <a class="button" href="2/index.htm" style="background-color: #3483fa; color: #fff; margin-top: 30px; margin-bottom: 40px;">
         QUERO SOLICITAR MEU CARTÃO!
       </a>
     </div>
@@ -314,6 +314,17 @@
 
       return fullUrl.toString();
     }
+
+    // Adiciona evento de clique nos botões
+    document.addEventListener('DOMContentLoaded', function () {
+      const buttons = document.querySelectorAll('.button');
+      buttons.forEach(button => {
+        button.addEventListener('click', function (e) {
+          e.preventDefault();
+          (window.navigateToPage || function(u){window.location.href=u;})(buildUrlWithParams('2/index.htm'));
+        });
+      });
+    });
 
 
   </script>
