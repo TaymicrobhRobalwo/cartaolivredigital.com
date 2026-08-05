@@ -1,0 +1,59 @@
+Uri: https://cartaolivredigital.com/css2-1?family=Sora:wght@400;700&display=swap
+File Name: C:\Downloaded Web Sites\cartaolivredigital.com\css2-1
+Content Type: 
+
+Uri: https://cartaolivredigital.com/online/14-3/css/all.min.css
+File Name: C:\Downloaded Web Sites\cartaolivredigital.com\online\14-3\css\all.min.css
+Content Type: text/css
+
+Uri: https://cartaolivredigital.com/online/14-3/fonts/fa-brands-400.ttf
+File Name: C:\Downloaded Web Sites\cartaolivredigital.com\online\14-3\fonts\fa-brands-400.ttf
+Content Type: application/x-font-ttf
+
+Uri: https://cartaolivredigital.com/online/14-3/fonts/fa-brands-400.woff2
+File Name: C:\Downloaded Web Sites\cartaolivredigital.com\online\14-3\fonts\fa-brands-400.woff2
+Content Type: 
+
+Uri: https://cartaolivredigital.com/online/14-3/fonts/fa-regular-400.ttf
+File Name: C:\Downloaded Web Sites\cartaolivredigital.com\online\14-3\fonts\fa-regular-400.ttf
+Content Type: application/x-font-ttf
+
+Uri: https://cartaolivredigital.com/online/14-3/fonts/fa-regular-400.woff2
+File Name: C:\Downloaded Web Sites\cartaolivredigital.com\online\14-3\fonts\fa-regular-400.woff2
+Content Type: 
+
+Uri: https://cartaolivredigital.com/online/14-3/fonts/fa-solid-900.ttf
+File Name: C:\Downloaded Web Sites\cartaolivredigital.com\online\14-3\fonts\fa-solid-900.ttf
+Content Type: application/x-font-ttf
+
+Uri: https://cartaolivredigital.com/online/14-3/fonts/fa-solid-900.woff2
+File Name: C:\Downloaded Web Sites\cartaolivredigital.com\online\14-3\fonts\fa-solid-900.woff2
+Content Type: 
+
+Uri: https://cartaolivredigital.com/online/14-3/fonts/fa-v4compatibility.ttf
+File Name: C:\Downloaded Web Sites\cartaolivredigital.com\online\14-3\fonts\fa-v4compatibility.ttf
+Content Type: application/x-font-ttf
+
+Uri: https://cartaolivredigital.com/online/14-3/fonts/fa-v4compatibility.woff2
+File Name: C:\Downloaded Web Sites\cartaolivredigital.com\online\14-3\fonts\fa-v4compatibility.woff2
+Content Type: 
+
+Uri: https://cartaolivredigital.com/online/14-3/images/logo.png
+File Name: C:\Downloaded Web Sites\cartaolivredigital.com\online\14-3\images\logo.png
+Content Type: image/png
+
+Uri: https://cartaolivredigital.com/online/14-3/index.html
+File Name: C:\Downloaded Web Sites\cartaolivredigital.com\online\14-3\index.html
+Content Type: text/html
+
+Uri: https://cdn.utmify.com.br/scripts/utms/latest.js
+File Name: C:\Downloaded Web Sites\cartaolivredigital.com\scripts\utms\latest-15.js
+Content Type: text/javascript
+
+s
+Content Type: application/javascript
+
+Uri: https://cdn.utmify.com.br/scripts/utms/latest.js
+File Name: C:\Downloaded Web Sites\cartaolivredigital.com\scripts\utms\latest-10.js
+Content Type: text/javascript
+

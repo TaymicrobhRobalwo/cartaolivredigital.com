@@ -1,0 +1,10 @@
+{
+  "name": "cartaolivredigital",
+  "version": "1.0.0",
+  "description": "Mercado Livre Digital Card Funnel",
+  "main": "index.js",
+  "scripts": {
+    "dev": "vercel dev"
+  },
+  "dependencies": {}
+}

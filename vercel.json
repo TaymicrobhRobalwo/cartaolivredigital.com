@@ -1,0 +1,9 @@
+{
+  "redirects": [
+    {
+      "source": "/",
+      "destination": "/online/index.htm",
+      "permanent": false
+    }
+  ]
+}
