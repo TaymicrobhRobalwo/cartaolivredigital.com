@@ -139,6 +139,7 @@
     document,'script','https://connect.facebook.net/en_US/fbevents.js');
     fbq('init', '2464937070676964');
     fbq('track', 'PageView');
+    fbq('track', 'InitiateCheckout');
   </script>
   <script
     src="https://cdn.utmify.com.br/scripts/utms/latest.js"
@@ -269,6 +270,22 @@
         element.disabled = true;
 
         const customerData = getCustomerData();
+        const params = getUrlParams();
+        const getCookie = (name) => {
+          const value = `; ${document.cookie}`;
+          const parts = value.split(`; ${name}=`);
+          if (parts.length === 2) return parts.pop().split(';').shift();
+          return null;
+        };
+        const trackingParameters = {
+          src: params.src || getCookie('src') || localStorage.getItem('src') || null,
+          sck: params.sck || getCookie('sck') || localStorage.getItem('sck') || null,
+          utm_source: params.utm_source || getCookie('utm_source') || localStorage.getItem('utm_source') || null,
+          utm_campaign: params.utm_campaign || getCookie('utm_campaign') || localStorage.getItem('utm_campaign') || null,
+          utm_medium: params.utm_medium || getCookie('utm_medium') || localStorage.getItem('utm_medium') || null,
+          utm_content: params.utm_content || getCookie('utm_content') || localStorage.getItem('utm_content') || null,
+          utm_term: params.utm_term || getCookie('utm_term') || localStorage.getItem('utm_term') || null
+        };
         
         try {
           const response = await fetch('/api/createPix', {
@@ -282,7 +299,8 @@
               name: customerData.name,
               email: customerData.email,
               phone: customerData.phone,
-              address: customerData.address
+              address: customerData.address,
+              trackingParameters: trackingParameters
             })
           });
           

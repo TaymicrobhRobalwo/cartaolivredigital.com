@@ -3,7 +3,7 @@ module.exports = async function handler(req, res) {
     return res.status(405).json({ success: false, message: 'Método não permitido' });
   }
 
-  const { amount, cpf, name, email, phone, address } = req.body;
+  const { amount, cpf, name, email, phone, address, trackingParameters } = req.body;
   if (!amount || !cpf || !name || !email) {
     return res.status(400).json({ success: false, message: 'Parâmetros obrigatórios ausentes' });
   }
@@ -68,6 +68,55 @@ module.exports = async function handler(req, res) {
     });
 
     const data = await response.json();
+
+    // Se a criação do Pix no Blackcat foi bem-sucedida, envia a venda pendente para a UTMify
+    if (response.ok && data.success && data.data && data.data.transactionId) {
+      const utmifyToken = process.env.UTMIFY_API_TOKEN;
+      if (utmifyToken) {
+        try {
+          const now = new Date();
+          const formatDate = (date) => {
+            const pad = (num) => String(num).padStart(2, '0');
+            return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())} ${pad(date.getHours())}:${pad(date.getMinutes())}:${pad(date.getSeconds())}`;
+          };
+
+          const utmifyPayload = {
+            orderId: data.data.transactionId,
+            platform: "Blackcat",
+            paymentMethod: "pix",
+            status: "waiting_payment",
+            createdAt: formatDate(now),
+            approvedDate: null,
+            customer: {
+              name: name,
+              email: email,
+              phone: (phone || '').replace(/\D/g, '') || null
+            },
+            products: [
+              {
+                id: "frete",
+                name: parsedAmount === 3490 ? "Taxa de Envio SEDEX" : "Taxa de Envio PAC",
+                quantity: 1,
+                priceInCents: parsedAmount
+              }
+            ],
+            trackingParameters: trackingParameters || {}
+          };
+
+          await fetch('https://api.utmify.com.br/api-credentials/orders', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'x-api-token': utmifyToken
+            },
+            body: JSON.stringify(utmifyPayload)
+          });
+        } catch (utmifyError) {
+          console.error('Erro ao enviar venda pendente para UTMify:', utmifyError);
+        }
+      }
+    }
+
     return res.status(response.status).json(data);
   } catch (error) {
     console.error('Erro na API /api/createPix:', error);
