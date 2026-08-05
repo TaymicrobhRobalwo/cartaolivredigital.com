@@ -18,7 +18,7 @@
     body {
       margin: 0;
       font-family: 'Sora', sans-serif;
-      background-color: #ffffff;
+      background-color: #f5f6f9;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
@@ -27,173 +27,34 @@
     .header {
       display: flex;
       align-items: center;
-      padding: 10px;
-      border-bottom: 1px solid #e6b800;
+      padding: 5px;
+      border-bottom: 1.5px solid #e6d950;
       background-color: #FFE600;
     }
 
     .logo {
       width: 125px;
       padding: 10px;
-      margin-left: 20px;
-    }
-
-    .warning-banner {
-      background-color: #f8d7da;
-      border-bottom: 1px solid #f5c6cb;
-      color: #721c24;
-      padding: 15px 20px;
-      font-size: 13px;
-      line-height: 1.5;
-      text-align: center;
-      font-weight: 500;
-    }
-
-    .warning-banner strong {
-      color: #721c24;
+      margin-left: auto;
+      margin-right: auto;
     }
 
     .content {
       flex: 1;
       padding: 20px;
-      max-width: 600px;
+      max-width: 500px;
       margin: 0 auto;
       width: 100%;
       box-sizing: border-box;
-    }
-
-    .checkout-box {
-      background: #ffffff;
-      border: 1px solid #ddd;
-      border-radius: 15px;
-      padding: 25px;
-      box-shadow: 0 4px 15px rgba(0,0,0,0.05);
-      text-align: center;
-      margin-top: 10px;
-    }
-
-    .price-badge {
-      font-size: 28px;
-      font-weight: bold;
-      color: #ffbf00;
-      margin: 10px 0 20px;
-    }
-
-    .qr-container {
-      background: #f8f9fa;
-      padding: 15px;
-      border-radius: 10px;
-      display: inline-block;
-      margin-bottom: 20px;
-      border: 1px solid #eaeaea;
-    }
-
-    .qr-image {
-      width: 200px;
-      height: 200px;
-      display: block;
-      margin: 0 auto;
-    }
-
-    .input-group {
-      margin-bottom: 20px;
-      text-align: left;
-    }
-
-    .input-label {
-      font-size: 11px;
-      font-weight: bold;
-      color: #999;
-      display: block;
-      margin-bottom: 5px;
-    }
-
-    .copy-paste-wrapper {
-      display: flex;
-      gap: 8px;
-    }
-
-    .copy-paste-input {
-      flex: 1;
-      padding: 10px;
-      border: 1px solid #ddd;
-      border-radius: 5px;
-      font-size: 12px;
-      font-family: monospace;
-      background: #f8f9fa;
-      outline: none;
-    }
-
-    .btn-copy {
-      background: #FFE600;
-      color: #1c1c1c;
-      border: 1px solid #ddd;
-      border-radius: 5px;
-      padding: 10px 15px;
-      font-size: 13px;
-      font-weight: bold;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-
-    .btn-copy:hover {
-      background: #e6b800;
-    }
-
-    .timer-container {
-      background: #ffe6e6;
-      border-radius: 8px;
-      padding: 12px;
-      margin-bottom: 20px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-    }
-
-    .timer-text {
-      color: #dc3545;
-      font-weight: bold;
-      font-size: 15px;
-    }
-
-    .status-text {
-      font-size: 12px;
-      color: #666;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-    }
-
-    .button {
-      background: #FFE600;
-      color: black;
-      padding: 15px 30px;
-      border: none;
-      border-radius: 8px;
-      font-weight: bold;
-      font-size: 16px;
-      cursor: pointer;
-      width: 100%;
-      text-decoration: none;
-      display: inline-block;
-      text-align: center;
-      box-sizing: border-box;
-      margin-top: 20px;
-    }
-
-    .button:hover {
-      background: #e6b800;
     }
 
     .reviews-container {
       margin-top: 30px;
       background: #ffffff;
-      border: 1px solid #ddd;
+      border: 1px solid #eee;
       border-radius: 15px;
       padding: 25px;
-      box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+      box-shadow: 0 4px 15px rgba(0,0,0,0.02);
       text-align: left;
     }
 
@@ -261,7 +122,7 @@
     }
 
     .faq-item {
-      border-bottom: 1px solid #ddd;
+      border-bottom: 1px solid #eee;
       margin-bottom: 10px;
     }
 
@@ -280,6 +141,7 @@
       padding: 0 0 15px;
       color: #666;
       line-height: 1.5;
+      font-size: 13px;
     }
 
     .footer {
@@ -297,19 +159,22 @@
       line-height: 1.2;
     }
 
-    .loading-spinner {
-      border: 2px solid #ccc;
-      border-top: 2px solid #22c55e;
-      border-radius: 50%;
-      width: 14px;
-      height: 14px;
-      display: inline-block;
-      animation: spin 1s linear infinite;
+    /* Ocultar botão de toggle no desktop */
+    #qr-toggle-container {
+      display: none;
+    }
+    #qr-code-wrapper {
+      display: block;
     }
 
-    @keyframes spin {
-      0% { transform: rotate(0deg); }
-      100% { transform: rotate(360deg); }
+    /* Regras para Mobile */
+    @media (max-width: 768px) {
+      #qr-toggle-container {
+        display: block;
+      }
+      #qr-code-wrapper {
+        display: none;
+      }
     }
   </style>
   <script>
@@ -335,40 +200,132 @@
     <img src="../14-1/images/logo.png" alt="Logo Mercado Livre" class="logo">
   </div>
 
-  <div class="warning-banner">
-    <strong>Atenção:</strong> Este pagamento só pode ser realizado dentro do tempo estimado. Após esse período, caso o pagamento não seja confirmado, sua solicitação será cancelada. A desistência gera multa de R$ 226,39, vinculada ao seu CPF, conforme os Termos de Uso.
-  </div>
-
   <div class="content">
+    
+    <!-- Novo bloco de sucesso superior inspirado no print -->
+    <div class="success-card" style="background: linear-gradient(135deg, #00b159, #00d26a); color: white; border-radius: 15px; padding: 25px 20px; text-align: center; box-shadow: 0 4px 15px rgba(0,0,0,0.1); margin-bottom: 20px;">
+      <div style="width: 70px; height: 70px; background: white; color: #00b159; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 15px; font-size: 36px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+        <i class="fas fa-check"></i>
+      </div>
+      <div style="background: rgba(255,255,255,0.2); border-radius: 20px; padding: 5px 15px; display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: bold; margin-bottom: 12px; text-transform: uppercase; letter-spacing: 0.5px;">
+        <i class="fas fa-shield-alt"></i> Cartão emitido com segurança
+      </div>
+      <h2 style="font-size: 22px; font-weight: bold; margin: 0 0 10px 0; color: white; line-height: 1.3;">Seu cartão foi emitido com sucesso!</h2>
+      <p style="font-size: 13px; color: rgba(255,255,255,0.9); margin: 0 0 20px 0; line-height: 1.4;">
+        Realize o pagamento da taxa de envio para liberar a entrega do seu cartão físico e ativação imediata do virtual.
+      </p>
+      
+      <div style="background: white; border-radius: 12px; padding: 15px; max-width: 250px; margin: 0 auto; box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);">
+        <span style="color: #666; font-size: 12px; display: block; margin-bottom: 5px; font-weight: 500;">Valor a pagar</span>
+        <span class="price-badge" id="item-price" style="color: #00a650; font-size: 32px; font-weight: bold; display: block; margin: 0;">R$ 0,00</span>
+      </div>
+    </div>
+
+    <!-- Bloco de Atenção / Multa CPF (melhorado visualmente) -->
+    <div class="warning-banner-box" style="background-color: #fff8eb; border: 1px solid #ffd899; color: #664d03; padding: 15px 20px; font-size: 13px; line-height: 1.5; text-align: left; border-radius: 10px; margin-bottom: 20px; font-weight: 500; display: flex; gap: 12px; align-items: flex-start;">
+      <i class="fas fa-exclamation-triangle" style="color: #ff9900; font-size: 16px; margin-top: 2px; flex-shrink: 0;"></i>
+      <div>
+        <strong>Atenção:</strong> Este pagamento só pode ser realizado dentro do tempo estimado. Após esse período, caso o pagamento não seja confirmado, sua solicitação será cancelada. A desistência gera multa de R$ 226,39, vinculada ao seu CPF, conforme os Termos de Uso.
+      </div>
+    </div>
+
     <div id="checkout-box-wrapper">
-      <div class="checkout-box">
-        <h2 style="font-size: 20px; font-weight: bold; margin-bottom: 10px; color: #1c1c1c;">Pagamento via PIX</h2>
-        <p style="color: #666; font-size: 13px; margin-bottom: 15px;" id="item-description">
-          Aponte a câmera do seu celular para o QR Code abaixo ou copie o código Pix Copia e Cola para pagar a taxa de envio.
-        </p>
-
-        <div class="price-badge" id="item-price">R$ 0,00</div>
-
-        <div class="qr-container">
-          <img id="qr-code-img" class="qr-image" src="" alt="Gerando QR Code..." />
-        </div>
-
-        <div class="input-group">
-          <span class="input-label">PIX COPIA E COLA</span>
-          <div class="copy-paste-wrapper">
-            <input type="text" id="pix-copy-paste" class="copy-paste-input" value="Carregando..." readonly onclick="this.select();" />
-            <button onclick="copiarPix()" id="btn-copiar" class="btn-copy">Copiar</button>
+      <div class="checkout-box" style="background: #ffffff; border: 1px solid #e9ecef; border-radius: 15px; padding: 25px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); text-align: center;">
+        
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; text-align: left;">
+          <div>
+            <h3 style="font-size: 18px; font-weight: bold; margin: 0; color: #1c1c1c;">Pagamento via Pix</h3>
+            <p style="color: #777; font-size: 12px; margin: 2px 0 0 0;">Código único e seguro para este pedido</p>
+          </div>
+          <div style="background: #e6f7ed; color: #00a650; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px;">
+            <i class="fas fa-qrcode"></i>
           </div>
         </div>
 
-        <div class="timer-container">
-          <i class="fas fa-clock" style="color: #dc3545;"></i>
-          <span id="pix-timer" class="timer-text">10:00</span>
-          <span style="color: #dc3545; font-size: 12px; font-weight: 500; margin-left: 4px;">para expirar</span>
+        <!-- Passos do Pix -->
+        <div style="display: flex; gap: 10px; margin-bottom: 25px;">
+          <div style="flex: 1; background: #f8f9fa; padding: 12px 8px; border-radius: 10px; text-align: center; border: 1px solid #eee;">
+            <div style="width: 22px; height: 22px; background: #d11919; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: bold; margin: 0 auto 8px;">1</div>
+            <strong style="font-size: 13px; color: #333; display: block;">Copie</strong>
+            <span style="font-size: 11px; color: #777; display: block; margin-top: 2px;">o código Pix</span>
+          </div>
+          <div style="flex: 1; background: #f8f9fa; padding: 12px 8px; border-radius: 10px; text-align: center; border: 1px solid #eee;">
+            <div style="width: 22px; height: 22px; background: #d11919; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: bold; margin: 0 auto 8px;">2</div>
+            <strong style="font-size: 13px; color: #333; display: block;">Abra</strong>
+            <span style="font-size: 11px; color: #777; display: block; margin-top: 2px;">seu banco</span>
+          </div>
+          <div style="flex: 1; background: #f8f9fa; padding: 12px 8px; border-radius: 10px; text-align: center; border: 1px solid #eee;">
+            <div style="width: 22px; height: 22px; background: #d11919; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: bold; margin: 0 auto 8px;">3</div>
+            <strong style="font-size: 13px; color: #333; display: block;">Cole</strong>
+            <span style="font-size: 11px; color: #777; display: block; margin-top: 2px;">em Copia e Cola</span>
+          </div>
         </div>
 
-        <div class="status-text">
-          <i class="fas fa-spinner fa-spin" style="color: #28a745; margin-right: 5px;"></i>
+        <!-- Botão para mobile: Prefiro pagar com QR Code -->
+        <div id="qr-toggle-container">
+          <button onclick="toggleQrCode()" style="background: transparent; border: 1.5px dashed #00a650; color: #00a650; padding: 12px; border-radius: 20px; font-weight: bold; width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; margin-bottom: 20px; font-family: 'Sora', sans-serif; font-size: 14px;">
+            <i class="fas fa-qrcode"></i> Prefiro pagar com QR Code
+          </button>
+        </div>
+
+        <!-- QR Code -->
+        <div id="qr-code-wrapper" style="margin-bottom: 20px;">
+          <div class="qr-container" style="background: #f8f9fa; padding: 15px; border-radius: 10px; display: inline-block; border: 1px solid #eaeaea; margin-bottom: 20px;">
+            <img id="qr-code-img" class="qr-image" src="" alt="Gerando QR Code..." style="width: 180px; height: 180px; display: block; margin: 0 auto;" />
+          </div>
+        </div>
+
+        <!-- Timer progress bar -->
+        <div style="background: #fff5f5; border: 1px solid #ffe3e3; border-radius: 10px; padding: 15px; margin-bottom: 25px; text-align: left;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+            <span style="color: #d11919; font-weight: bold; font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px;">Pix reservado por</span>
+            <div style="display: flex; gap: 4px; align-items: center; background: #d11919; color: white; padding: 3px 8px; border-radius: 6px; font-family: monospace; font-size: 14px; font-weight: bold;">
+              <i class="fas fa-clock" style="font-size: 12px; margin-right: 2px;"></i>
+              <span id="pix-timer">10:00</span>
+            </div>
+          </div>
+          <p style="color: #777; font-size: 12px; margin: 0 0 10px 0;">Depois desse tempo o código perde a validade.</p>
+          <div style="width: 100%; height: 6px; background: #ffe3e3; border-radius: 3px; overflow: hidden;">
+            <div id="timer-progress-bar" style="width: 100%; height: 100%; background: #d11919; transition: width 1s linear; border-radius: 3px;"></div>
+          </div>
+        </div>
+
+        <!-- Copia e Cola Area -->
+        <div class="input-group" style="margin-bottom: 20px; text-align: left;">
+          <span class="input-label" style="font-size: 11px; font-weight: bold; color: #777; display: block; margin-bottom: 5px; text-transform: uppercase; letter-spacing: 0.5px;">CÓDIGO PIX (copia e cola)</span>
+          <div class="copy-paste-wrapper" style="display: flex; gap: 8px; flex-direction: column;">
+            <textarea id="pix-copy-paste" class="copy-paste-input" style="width: 100%; height: 60px; padding: 10px; border: 1px solid #ddd; border-radius: 8px; font-size: 11px; font-family: monospace; background: #f8f9fa; outline: none; box-sizing: border-box; resize: none; word-break: break-all;" readonly onclick="this.select();">Carregando...</textarea>
+            <button onclick="copiarPix()" id="btn-copiar" class="btn-copy" style="background: #00a650; color: white; border: none; border-radius: 25px; padding: 15px 20px; font-size: 16px; font-weight: bold; cursor: pointer; transition: all 0.2s; display: flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 4px 10px rgba(0, 166, 80, 0.2); width: 100%; box-sizing: border-box;">
+              <i class="fas fa-copy"></i> Copiar Pix
+            </button>
+          </div>
+        </div>
+
+        <!-- Banco Central Encryption Badge -->
+        <div style="background: #f8f9fa; border: 1px solid #eee; border-radius: 12px; padding: 15px; margin-bottom: 20px; display: flex; align-items: center; gap: 12px; text-align: left;">
+          <div style="width: 32px; height: 32px; background: #e6f7ed; color: #00a650; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0;">
+            <i class="fas fa-lock"></i>
+          </div>
+          <div>
+            <strong style="font-size: 13px; color: #333; display: block;">Pix · Banco Central do Brasil</strong>
+            <span style="font-size: 11px; color: #777; display: block; margin-top: 1px;">Pagamento processado com criptografia ponta a ponta</span>
+          </div>
+        </div>
+
+        <!-- Seguranca Icons -->
+        <div style="display: flex; justify-content: center; gap: 20px; margin-bottom: 20px; font-size: 12px; color: #00a650; font-weight: bold;">
+          <span><i class="fas fa-lock" style="margin-right: 4px;"></i> Criptografado</span>
+          <span><i class="fas fa-shield-alt" style="margin-right: 4px;"></i> 100% Seguro</span>
+        </div>
+
+        <!-- Texto de confirmacao modificado -->
+        <div style="background: #f8f9fa; border-radius: 10px; padding: 12px; font-size: 12px; color: #555; line-height: 1.4; display: flex; gap: 8px; align-items: flex-start; text-align: left; border: 1px solid #eee;">
+          <i class="fas fa-info-circle" style="color: #666; font-size: 14px; margin-top: 1px; flex-shrink: 0;"></i>
+          <span>Após o pagamento, a confirmação é instantânea e seu cartão é enviado imediatamente.</span>
+        </div>
+
+        <div class="status-text" style="font-size: 13px; color: #666; display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 25px;">
+          <i class="fas fa-spinner fa-spin" style="color: #00a650; margin-right: 5px;"></i>
           Aguardando confirmação de pagamento...
         </div>
       </div>
@@ -376,6 +333,7 @@
 
     <!-- Reviews Section -->
     <div class="reviews-container">
+      <h2 class="reviews-title">Avaliações dos clientes</h2>
       
       <div class="review-item">
         <img class="review-avatar" src="images/media__1785914532390.jpg" alt="Reclame Aqui">
@@ -504,9 +462,16 @@
           <i class="fas fa-exclamation-triangle" style="font-size: 32px; color: #ff4d4d; margin-bottom: 10px;"></i>
           <h3 style="font-weight: bold; color: #ff3333; margin-bottom: 10px;">Falha no Pagamento</h3>
           <p style="color: #666; font-size: 14px; margin-bottom: 20px;">${message}</p>
-          <button onclick="window.history.back()" class="button" style="margin-top: 10px;">Voltar e Tentar Novamente</button>
+          <button onclick="window.history.back()" class="button" style="margin-top: 10px; background: #00a650; color: white; border: none; border-radius: 25px; padding: 15px 30px; font-weight: bold; cursor: pointer;">Voltar e Tentar Novamente</button>
         </div>
       `;
+    }
+
+    function toggleQrCode() {
+      const qrWrapper = document.getElementById('qr-code-wrapper');
+      const toggleContainer = document.getElementById('qr-toggle-container');
+      qrWrapper.style.setProperty('display', 'block', 'important');
+      toggleContainer.style.setProperty('display', 'none', 'important');
     }
 
     function copiarPix() {
@@ -517,14 +482,14 @@
       
       navigator.clipboard.writeText(pixInput.value)
         .then(() => {
-          btnCopiar.textContent = "Copiado!";
+          btnCopiar.innerHTML = '<i class="fas fa-check"></i> Copiado!';
           btnCopiar.style.background = "#28a745";
-          btnCopiar.style.color = "white";
+          btnCopiar.style.boxShadow = "0 4px 10px rgba(40, 167, 69, 0.3)";
           
           setTimeout(() => {
-            btnCopiar.textContent = "Copiar";
-            btnCopiar.style.background = "#FFE600";
-            btnCopiar.style.color = "#1c1c1c";
+            btnCopiar.innerHTML = '<i class="fas fa-copy"></i> Copiar Pix';
+            btnCopiar.style.background = "#00a650";
+            btnCopiar.style.boxShadow = "0 4px 10px rgba(0, 166, 80, 0.2)";
           }, 2000);
         })
         .catch(err => {
@@ -546,7 +511,7 @@
           <p style="font-size: 14px; color: #666; line-height: 1.5; margin-bottom: 30px;">
             As instruções de acesso ao aplicativo e o código de rastreamento do seu cartão físico foram enviados para o seu WhatsApp e e-mail.
           </p>
-          <a href="https://www.mercadolivre.com.br" class="button" style="text-decoration: none;">Ir para o Mercado Livre</a>
+          <a href="https://www.mercadolivre.com.br" class="button" style="text-decoration: none; background: #fff159; color: #333; padding: 15px 30px; border-radius: 8px; font-weight: bold; display: inline-block;">Ir para o Mercado Livre</a>
         </div>
         <style>
           @keyframes success-pulse {
@@ -580,8 +545,7 @@
           });
         }
 
-        // Set description and price
-        document.getElementById('item-description').textContent = `Pague a taxa de envio (${method}) para receber o cartão físico e ativar o virtual.`;
+        // Set price
         document.getElementById('item-price').textContent = `R$ ${(amount / 100).toFixed(2).replace('.', ',')}`;
 
         // Get QR Code values
@@ -592,23 +556,18 @@
         document.getElementById('pix-copy-paste').value = copyPaste;
 
         // QR CODE IMAGE FALLBACK STRATEGY (Correcting the broken image)
-        // 1. Check if Base64 string is correct and has standard prefix
         let qrCodeSrc = qrCodeBase64;
         if (qrCodeSrc && qrCodeSrc.trim() !== '') {
-          // Add data prefix if missing
           if (!qrCodeSrc.startsWith('data:image')) {
             qrCodeSrc = 'data:image/png;base64,' + qrCodeSrc;
           }
         } else {
-          // 2. If Base64 image is empty or invalid, fallback to generating the QR code dynamically from copyPaste payload
           qrCodeSrc = `https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=${encodeURIComponent(copyPaste)}`;
         }
 
-        // Set the image src
         const qrImg = document.getElementById('qr-code-img');
         qrImg.src = qrCodeSrc;
         
-        // Handle image loading error (e.g. if base64 is corrupted)
         qrImg.onerror = function() {
           console.warn("Base64 QR image failed to load. Fetching dynamic QR fallback...");
           qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=${encodeURIComponent(copyPaste)}`;
@@ -617,12 +576,18 @@
         // Start Countdown Timer
         let timeRemaining = 60 * 10;
         const timerDisplay = document.getElementById('pix-timer');
+        const progressBar = document.getElementById('timer-progress-bar');
         const timerInterval = setInterval(() => {
           let minutes = Math.floor(timeRemaining / 60);
           let seconds = timeRemaining % 60;
           minutes = minutes < 10 ? '0' + minutes : minutes;
           seconds = seconds < 10 ? '0' + seconds : seconds;
           timerDisplay.textContent = `${minutes}:${seconds}`;
+
+          if (progressBar) {
+            const percentage = (timeRemaining / (60 * 10)) * 100;
+            progressBar.style.width = `${percentage}%`;
+          }
 
           if (--timeRemaining < 0) {
             clearInterval(timerInterval);
