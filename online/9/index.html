@@ -1,10 +1,17 @@
-﻿<html lang="pt-BR">
+<html lang="pt-BR">
 
 <head>
  
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <link rel="stylesheet" href="css/all.min-6.css">
+  <link rel="stylesheet" href="../css/transitions.css">
+  <script src="../js/transitions.js" defer></script>
+  <noscript>
+    <style>
+      body { opacity: 1 !important; transform: none !important; transition: none !important; }
+    </style>
+  </noscript>
   <title>Análise de Cartão</title>
   
   <style>
@@ -257,7 +264,7 @@
     <script> 
       function selecionarData() {
         
-        window.location.href = buildUrlWithParams('../11/index.html');
+        (window.navigateToPage || function(u){window.location.href=u;})(buildUrlWithParams('../11/index.html'));
       }
     </script>
 

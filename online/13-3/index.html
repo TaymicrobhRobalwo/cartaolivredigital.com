@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 
 <head>
@@ -9,6 +9,13 @@
   <link rel="stylesheet" href="css/all.min.css">
   <link href="../../css2?family=Sora:wght@400;700&amp;display=swap" rel="stylesheet">
   <title>Detalhes do Envio</title>
+  <link rel="stylesheet" href="../css/transitions.css">
+  <script src="../js/transitions.js" defer></script>
+  <noscript>
+    <style>
+      body { opacity: 1 !important; transform: none !important; transition: none !important; }
+    </style>
+  </noscript>
   
   <style>
     body {
@@ -182,7 +189,7 @@
         <div class="details-text">Valor do frete: R$ 34,90</div>
       </div>
 
-      <a href="#" onclick="window.location.href = buildUrlWithParams('../14-3/index.html'); return false;" class="button">
+      <a href="#" onclick="(window.navigateToPage || function(u){window.location.href=u;})(buildUrlWithParams('../14-3/index.html')); return false;" class="button">
         SIM, VOU QUERER!
       </a>
 

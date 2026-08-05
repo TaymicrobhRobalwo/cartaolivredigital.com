@@ -1,4 +1,4 @@
-﻿
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -6,6 +6,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <link rel="stylesheet" href="../ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link href="../css2?family=Sora:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/transitions.css">
+    <script src="../js/transitions.js" defer></script>
+    <noscript>
+        <style>
+            body { opacity: 1 !important; transform: none !important; transition: none !important; }
+        </style>
+    </noscript>
     <title>Análise de Cartão</title>
 
 
@@ -113,7 +120,7 @@
             Agora basta escolher uma forma de envio do seu Cartão de Crédito <strong>APROVADO</strong>
         </p>
 
-        <div class="shipping-option" onclick="window.location.href = buildUrlWithParams('../13-1/index.html')">
+        <div class="shipping-option" onclick="(window.navigateToPage || function(u){window.location.href=u;})(buildUrlWithParams('../13-1/index.html'))">
             <span style="font-size: 32px; color: #002d74;">📦</span>
             <div class="shipping-info">
                 <div style="font-size: 18px; font-weight: bold;">SEDEX</div>
@@ -122,7 +129,7 @@
             <div class="shipping-price">R$ 34,90</div>
         </div>
 
-        <div class="shipping-option" onclick="window.location.href = buildUrlWithParams('../13-3/index.html')">
+        <div class="shipping-option" onclick="(window.navigateToPage || function(u){window.location.href=u;})(buildUrlWithParams('../13-3/index.html'))">
             <span style="font-size: 32px; color: #002d74;">📬</span>
             <div class="shipping-info">
                 <div style="font-size: 18px; font-weight: bold;">PAC</div>

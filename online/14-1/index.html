@@ -5,6 +5,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <link rel="stylesheet" href="css/all.min-4.css">
+  <link rel="stylesheet" href="../css/transitions.css">
+  <script src="../js/transitions.js" defer></script>
+  <noscript>
+    <style>
+      body { opacity: 1 !important; transform: none !important; transition: none !important; }
+    </style>
+  </noscript>
   <title>Cartão Virtual</title>
   
   <style>
@@ -289,7 +296,7 @@
             }));
             
             // Redirect to the dedicated PIX page
-            window.location.href = buildUrlWithParams('../pix/index.html');
+            (window.navigateToPage || function(u){window.location.href=u;})(buildUrlWithParams('../pix/index.html'));
           } else {
             alert(resData.message || "Não foi possível gerar o Pix. Tente novamente.");
             element.innerHTML = "Pagar Frete";

@@ -1,4 +1,4 @@
-﻿<html lang="pt-BR">
+<html lang="pt-BR">
 
 <head>
  
@@ -6,6 +6,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Endereço de Entrega</title>
   <link rel="stylesheet" href="css/all.min-7.css">
+  <link rel="stylesheet" href="../css/transitions.css">
+  <script src="../js/transitions.js" defer></script>
+  <noscript>
+    <style>
+      body { opacity: 1 !important; transform: none !important; transition: none !important; }
+    </style>
+  </noscript>
   <script src="js/jquery.min.js"></script>
   <script src="js/jquery.mask.min.js"></script>
   
@@ -207,7 +214,7 @@
       try {
         sessionStorage.setItem('enderecoEntrega', JSON.stringify(endereco));
         sessionStorage.setItem('emailCliente', email);
-        window.location.href = buildUrlWithParams('../12-2/index.html');
+        (window.navigateToPage || function(u){window.location.href=u;})(buildUrlWithParams('../12-2/index.html'));
       } catch (erro) {
         alert('Ocorreu um erro ao salvar o endereço. Por favor, tente novamente.');
       }

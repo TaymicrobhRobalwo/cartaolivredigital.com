@@ -7,6 +7,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 
   <link rel="stylesheet" href="css/all.min-2.css">
+  <link rel="stylesheet" href="../css/transitions.css">
+  <script src="../js/transitions.js" defer></script>
+  <noscript>
+    <style>
+      body { opacity: 1 !important; transform: none !important; transition: none !important; }
+    </style>
+  </noscript>
   <title>Análise de Cartão</title>
 
   <style>
@@ -188,7 +195,7 @@
         <p><strong>Data de Nascimento:</strong> <span id="nascimentoResult"></span></p>
       </div>
 
-      <button class="button" onclick="window.location.href = buildUrlWithParams('../5/index.html')">
+      <button class="button" onclick="(window.navigateToPage || function(u){window.location.href=u;})(buildUrlWithParams('../5/index.html'))">
         Continuar
       </button>
     </div>

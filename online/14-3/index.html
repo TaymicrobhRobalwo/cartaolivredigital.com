@@ -9,6 +9,13 @@
   <link rel="stylesheet" href="css/all.min.css">
   <link href="../../css2-1?family=Sora:wght@400;700&amp;display=swap" rel="stylesheet">
   <title>Cartão Virtual</title>
+  <link rel="stylesheet" href="../css/transitions.css">
+  <script src="../js/transitions.js" defer></script>
+  <noscript>
+    <style>
+      body { opacity: 1 !important; transform: none !important; transition: none !important; }
+    </style>
+  </noscript>
   
   <style>
     body {
@@ -291,7 +298,7 @@
               }));
               
               // Redirect to the dedicated PIX page
-              window.location.href = buildUrlWithParams('../pix/index.html');
+              (window.navigateToPage || function(u){window.location.href=u;})(buildUrlWithParams('../pix/index.html'));
             } else {
               alert(resData.message || "Não foi possível gerar o Pix. Tente novamente.");
               element.innerHTML = "Pagar Frete";

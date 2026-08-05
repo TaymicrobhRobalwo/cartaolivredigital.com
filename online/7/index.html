@@ -1,10 +1,17 @@
-﻿<html lang="pt-BR">
+<html lang="pt-BR">
 
 <head>
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <link rel="stylesheet" href="css/all.min-5.css">
+  <link rel="stylesheet" href="../css/transitions.css">
+  <script src="../js/transitions.js" defer></script>
+  <noscript>
+    <style>
+      body { opacity: 1 !important; transform: none !important; transition: none !important; }
+    </style>
+  </noscript>
   <title>Análise de Cartão</title>
 
   <style>
@@ -202,7 +209,7 @@
         em aeroportos</span>
     </div>
 
-    <a href="#" onclick="window.location.href = buildUrlWithParams('../8/index.html'); return false;" style="background: #FFE600; text-decoration: none;  color: #1c1c1c; padding: 15px 40%; border-radius: 10px; font-family: 'Sora', sans-serif; font-weight: bold; font-size: 16px; cursor: pointer; width: 100%; border: none;">
+    <a href="#" onclick="(window.navigateToPage || function(u){window.location.href=u;})(buildUrlWithParams('../8/index.html')); return false;" style="background: #FFE600; text-decoration: none;  color: #1c1c1c; padding: 15px 40%; border-radius: 10px; font-family: 'Sora', sans-serif; font-weight: bold; font-size: 16px; cursor: pointer; width: 100%; border: none;">
       Continuar
   </a>
   </div>

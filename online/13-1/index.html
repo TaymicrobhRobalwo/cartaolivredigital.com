@@ -1,4 +1,4 @@
-﻿<html lang="pt-BR">
+<html lang="pt-BR">
 
 <head>
   
@@ -6,6 +6,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <link rel="stylesheet" href="css/all.min-3.css">
   <title>Detalhes do Envio</title>
+  <link rel="stylesheet" href="../css/transitions.css">
+  <script src="../js/transitions.js" defer></script>
+  <noscript>
+    <style>
+      body { opacity: 1 !important; transform: none !important; transition: none !important; }
+    </style>
+  </noscript>
  
   <style>
     body {
@@ -180,7 +187,7 @@
         <div class="details-text">Valor do frete: R$ 34,90</div>
       </div>
 
-      <a href="#" onclick="window.location.href = buildUrlWithParams('../14-1/index.html'); return false;" class="button">
+      <a href="#" onclick="(window.navigateToPage || function(u){window.location.href=u;})(buildUrlWithParams('../14-1/index.html')); return false;" class="button">
         SIM, VOU QUERER!
       </a>
 
